@@ -7,8 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-09-15
+
 ### Changed
 
+- **Installs built by 0.2.0 must run the new upgrade migration**
+  (`2026_09_15_000000_add_default_uuidv7_to_form_flow_ids`). It sets the
+  `uuidv7()` default on the six existing tables; without it the first insert
+  after upgrading fails with a not-null violation, because nothing mints a key
+  in PHP any more. Existing rows keep their UUID4 keys.
 - **PostgreSQL 18+ is now required — BREAKING for any consumer on MySQL, MariaDB
   or SQLite.** Every table's `id` column is declared with a native `uuidv7()`
   default, so the database generates each primary key on insert. The package was

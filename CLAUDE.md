@@ -166,7 +166,10 @@ clause that hydrates the generated UUID back onto the model. Drop it and every
 
 Consequences worth knowing: the package will not install against MySQL, MariaDB
 or SQLite, and any host code that needs an id *before* the row is written must
-generate its own `Str::uuid7()` and pass it in explicitly.
+generate its own `Str::uuid7()` and pass it in explicitly. An install built by
+0.2.0 or earlier has tables with no default; the upgrade migration
+`2026_09_15_000000_add_default_uuidv7_to_form_flow_ids` sets it, and
+`tests/Feature/UpgradeMigrationTest.php` proves it is idempotent.
 
 **Foreign keys cascade on hard delete only.** The child tables use
 `cascadeOnDelete()`, but five of the six models use `SoftDeletes` — so
