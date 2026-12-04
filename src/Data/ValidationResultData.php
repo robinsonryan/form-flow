@@ -49,9 +49,7 @@ final class ValidationResultData extends Data
 
         foreach ($this->errors as $error) {
             $field = $this->pathToField($error->path);
-            if (! isset($messages[$field])) {
-                $messages[$field] = [];
-            }
+            $messages[$field] ??= [];
             $messages[$field][] = $error->message;
         }
 
