@@ -26,6 +26,12 @@
   `driftingly/rector-laravel`. Raise it against the baseline spec at
   `$CLAUDE_HARNESS_DIR/notes/package-quality-baseline-spec.md`, not here.
 
+### Let a step point at a pact shape instead of hand-written JSON Schema
+- **Added**: 2026-11-14 · Frontage v1 spec (`~/dev/php/packages/robinsonryan/frontage/docs/spec/frontage-v1.md`, DR5)
+- **Tier**: LIGHT
+- **Why deferred**: Frontage's forms use pact shapes directly (steps = top-level groups) and don't need form-flow; nbss is form-flow's only consumer and gains nothing until it wants it.
+- **Context**: steps store `validation_schema` + `ui_schema` arrays (`src/Models/FlowStep.php:25-26`) validated by Opis (`src/Services/Validation/HybridStepValidator.php`). Pact already emits the JSON Schema form-flow validates, and pact-vue renders it. Proposed: a step may name `shape` + `context` (+ optional group) and resolve its schema from pact; raw schemas keep working for nbss.
+
 ## Blocked
 
 ## Archive
